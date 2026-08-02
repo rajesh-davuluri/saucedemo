@@ -1,21 +1,24 @@
 import {Page, Locator} from '@playwright/test';
+import process from 'process';
 
 export class LoginPage {
     readonly page: Page;
     readonly usernameInput: Locator;
     readonly passwordInput: Locator;
-    readonly loginButton: Locator;       
+    readonly loginButton: Locator;
+    readonly errorMessage: Locator;       
     
     constructor(page: Page) {
         this.page = page;
-        this.usernameInput = page.locator('#user-name');
-        this.passwordInput = page.locator('#password');
-        this.loginButton = page.locator('#login-button');
+        this.usernameInput = page.getByTestId('username');
+        this.passwordInput = page.getByTestId('password');
+        this.loginButton = page.getByTestId('login-button');
+        this.errorMessage = page.getByTestId('error');
     }
     
     async goto() {
-        await this.page.goto(process.env.BASE_URL || 'https://www.saucedemo.com/');
-    }
+  await this.page.goto(process.env.BASE_URL || 'https://www.saucedemo.com/');
+}
 
     async login(username: string, password: string) {
         await this.usernameInput.fill(username);
