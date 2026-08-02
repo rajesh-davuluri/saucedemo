@@ -28,7 +28,7 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
     baseURL: process.env.BASE_URL,
-    headless: false,
+    headless: true,
     screenshot: 'only-on-failure',
     /* SauceDemo marks elements with `data-test`, not the Playwright default `data-testid` */
     testIdAttribute: 'data-test',
